@@ -1,6 +1,6 @@
 import { resolveRtkRewrite, type RtkRewriteProviderOptions } from "./rtk-rewrite-provider.js";
 import { splitLeadingEnvAssignments } from "./shell-env-prefix.js";
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
 import type { RtkIntegrationConfig } from "./types.js";
 
 export interface RewriteDecision {

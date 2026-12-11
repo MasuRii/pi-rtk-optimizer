@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 
 import { cloneDefaultConfig, mock, runTest } from "./test-helpers.test.ts";
 
-mock.module("@earendil-works/pi-coding-agent", {
+mock.module("@oh-my-pi/pi-coding-agent", {
 	namedExports: {
 		getAgentDir: () => "/tmp/.pi/agent",
 		getSettingsListTheme: () => ({}),
@@ -12,8 +12,9 @@ mock.module("@earendil-works/pi-coding-agent", {
 const settingsListInputs: string[] = [];
 const settingsListUpdates: Array<{ id: string; value: string }> = [];
 
-mock.module("@earendil-works/pi-tui", {
+mock.module("@oh-my-pi/pi-tui", {
 	namedExports: {
+		Ellipsis: { Unicode: "…", Ascii: "...", Omit: "" },
 		Box: class {
 			addChild(): void {}
 		},

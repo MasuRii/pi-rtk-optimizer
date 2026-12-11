@@ -5,7 +5,7 @@ import { cloneDefaultConfig, mock, runTest } from "./test-helpers.test.ts";
 
 const TEST_AGENT_DIR = "/tmp/.pi/agent";
 
-mock.module("@earendil-works/pi-coding-agent", {
+mock.module("@oh-my-pi/pi-coding-agent", {
 	namedExports: {
 		getAgentDir: () => TEST_AGENT_DIR,
 	},
@@ -592,7 +592,7 @@ runTest("git diff compaction skips already-compacted RTK-shaped output", () => {
 		{
 			toolName: "bash",
 			input: { command: "git diff -- agent/extensions/pi-mcp-adapter/package.json" },
-			content: [{ type: "text", text: "agent/extensions/pi-mcp-adapter/package.json | 2 +-\n\n--- Changes ---\n\n> agent/extensions/pi-mcp-adapter/package.json\n  @@ -38,7 +38,7 @@\n  -    \"@earendil-works/pi-coding-agent\": \"^0.58.1\",\n" }],
+			content: [{ type: "text", text: "agent/extensions/pi-mcp-adapter/package.json | 2 +-\n\n--- Changes ---\n\n> agent/extensions/pi-mcp-adapter/package.json\n  @@ -38,7 +38,7 @@\n  -    \"@oh-my-pi/pi-coding-agent\": \"^0.58.1\",\n" }],
 		},
 		cloneDefaultConfig(),
 	);

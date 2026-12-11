@@ -1,4 +1,4 @@
-import type { AutocompleteItem } from "@earendil-works/pi-tui";
+import type { AutocompleteItem } from "@oh-my-pi/pi-tui";
 
 interface CompletionDefinition {
 	name: string;
