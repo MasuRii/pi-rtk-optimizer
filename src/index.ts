@@ -1,4 +1,6 @@
-import { isToolCallEventType, type ExtensionAPI, type ExtensionCommandContext, type ExtensionContext } from "@earendil-works/pi-coding-agent";
+import { type ExtensionAPI, type ExtensionCommandContext, type ExtensionContext } from "@oh-my-pi/pi-coding-agent";
+import type { TextContent, ImageContent } from "@oh-my-pi/pi-ai";
+import { isToolCallEventType } from "@oh-my-pi/pi-coding-agent/extensibility/extensions/types";
 import {
 	ensureConfigExists,
 	getRtkIntegrationConfigPath,
@@ -431,18 +433,21 @@ export default function rtkIntegrationExtension(pi: ExtensionAPI): void {
 			return {};
 		}
 
-		if (event.systemPrompt.includes(SOURCE_FILTER_TROUBLESHOOTING_NOTE)) {
+		// omp API: systemPrompt is string[] now; join for injection, split back
+		const joinedPrompt = event.systemPrompt.join("\n");
+
+		if (joinedPrompt.includes(SOURCE_FILTER_TROUBLESHOOTING_NOTE)) {
 			return {};
 		}
 
-		const updatedPrompt = injectGuidelineIntoPrompt(event.systemPrompt, SOURCE_FILTER_TROUBLESHOOTING_NOTE);
+		const updatedPrompt = injectGuidelineIntoPrompt(joinedPrompt, SOURCE_FILTER_TROUBLESHOOTING_NOTE);
 
-		if (updatedPrompt === event.systemPrompt) {
+		if (updatedPrompt === joinedPrompt) {
 			return {};
 		}
 
 		return {
-			systemPrompt: updatedPrompt,
+			systemPrompt: updatedPrompt.split("\n"),
 		};
 	});
 
@@ -526,7 +531,7 @@ export default function rtkIntegrationExtension(pi: ExtensionAPI): void {
 			}
 
 			return {
-				content: outcome.content,
+				content: outcome.content as (TextContent | ImageContent)[],
 				details: outcome.metadata ? mergeCompactionDetails(event.details, outcome.metadata) : undefined,
 			};
 		} catch (error) {

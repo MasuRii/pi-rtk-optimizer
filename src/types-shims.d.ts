@@ -1,4 +1,9 @@
-declare module "@earendil-works/pi-tui" {
+declare module "@oh-my-pi/pi-tui" {
+	export enum Ellipsis {
+		Unicode = 0,
+		Ascii = 1,
+		Omit = 2,
+	}
 	export interface SettingItem {
 		id: string;
 		label: string;
@@ -41,11 +46,11 @@ declare module "@earendil-works/pi-tui" {
 		constructor(...args: unknown[]);
 	}
 
-	export function truncateToWidth(text: string, width: number, suffix?: string, pad?: boolean): string;
+	export function truncateToWidth(text: string, width: number, ellipsisKind?: Ellipsis | null | "", pad?: boolean | null): string;
 	export function visibleWidth(text: string): number;
 }
 
-declare module "@earendil-works/pi-coding-agent" {
+declare module "@oh-my-pi/pi-coding-agent" {
 	interface UiLike {
 		notify(message: string, level: "info" | "warning" | "error"): void;
 		custom<T>(
@@ -120,9 +125,9 @@ declare module "@earendil-works/pi-coding-agent" {
 		on(
 			eventName: "before_agent_start",
 			handler: (
-				event: { systemPrompt: string },
+				event: { systemPrompt: string[] },
 				ctx: ExtensionContext,
-			) => MaybePromise<{ systemPrompt: string } | Record<string, unknown> | void>,
+			) => MaybePromise<{ systemPrompt: string[] } | Record<string, unknown> | void>,
 		): void;
 
 		on(
@@ -151,6 +156,23 @@ declare module "@earendil-works/pi-coding-agent" {
 	): boolean;
 }
 
+
+declare module "@oh-my-pi/pi-coding-agent/extensibility/extensions/types" {
+	export interface BashToolCallEvent {
+		toolName: "bash";
+		input: { command: string } & Record<string, unknown>;
+	}
+
+	export function isToolCallEventType(
+		toolName: "bash",
+		event: Record<string, unknown>,
+	): event is BashToolCallEvent;
+
+	export function isToolCallEventType(
+		toolName: string,
+		event: Record<string, unknown>,
+	): boolean;
+}
 
 declare module "node:assert/strict" {
 	const assert: {

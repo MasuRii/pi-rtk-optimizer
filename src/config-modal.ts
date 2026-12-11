@@ -1,5 +1,5 @@
-import type { ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
-import type { SettingItem } from "@earendil-works/pi-tui";
+import type { ExtensionCommandContext } from "@oh-my-pi/pi-coding-agent";
+import type { SettingItem } from "@oh-my-pi/pi-tui";
 import { toOnOff } from "./boolean-format.js";
 import type { RtkIntegrationController } from "./command-register.js";
 import { ZellijModal, ZellijSettingsModal } from "./zellij-modal.js";
@@ -510,7 +510,7 @@ async function openSettingsModal(ctx: ExtensionCommandContext, controller: RtkIn
 				},
 			};
 		},
-		{ overlay: true, overlayOptions },
+		{ overlay: true },
 	);
 }
 

@@ -12,7 +12,7 @@ import { applyRewrittenCommandShellSafetyFixups } from "./rewrite-pipeline-safet
 import { applyRtkCommandEnvironment } from "./rtk-command-environment.ts";
 import { sanitizeStreamingBashExecutionResult } from "./tool-execution-sanitizer.ts";
 
-mock.module("@earendil-works/pi-coding-agent", {
+mock.module("@oh-my-pi/pi-coding-agent", {
 	namedExports: {
 		getAgentDir: () => "/tmp/.pi/agent",
 	},

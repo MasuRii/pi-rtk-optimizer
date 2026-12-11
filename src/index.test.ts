@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 
 import { mock, runTest } from "./test-helpers.test.ts";
 
-mock.module("@earendil-works/pi-coding-agent", {
+mock.module("@oh-my-pi/pi-coding-agent", {
 	namedExports: {
 		getAgentDir: () => "/tmp/.pi/agent",
 		getSettingsListTheme: () => ({}),
@@ -10,7 +10,7 @@ mock.module("@earendil-works/pi-coding-agent", {
 	},
 });
 
-mock.module("@earendil-works/pi-tui", {
+mock.module("@oh-my-pi/pi-tui", {
 	namedExports: {
 		Box: class {},
 		Container: class {

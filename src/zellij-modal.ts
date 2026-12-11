@@ -1,16 +1,17 @@
 // Vendored from ../zellij-modal/index.ts to keep pi-rtk-optimizer standalone.
 // Keep this module in sync when upstream zellij-modal primitives change.
-import { getSettingsListTheme, type ExtensionAPI, type Theme } from "@earendil-works/pi-coding-agent";
+import { getSettingsListTheme, type ExtensionAPI, type Theme } from "@oh-my-pi/pi-coding-agent";
 import {
 	Box,
 	Container,
+	Ellipsis,
 	SettingsList,
 	Spacer,
 	Text,
 	truncateToWidth,
 	visibleWidth,
 	type SettingItem,
-} from "@earendil-works/pi-tui";
+} from "@oh-my-pi/pi-tui";
 
 const ANSI_RESET = "\x1b[0m";
 
@@ -489,7 +490,7 @@ export class ZellijModalFrame {
 			}
 
 			const helpSlot = this.config.helpUndertitle?.color ?? "dim";
-			const safeHelp = truncateToWidth(helpText, Math.max(0, innerWidth - 3), "…");
+			const safeHelp = truncateToWidth(helpText, Math.max(0, innerWidth - 3), Ellipsis.Unicode);
 			const helpWidth = visibleWidth(safeHelp);
 			const rightFill = Math.max(0, innerWidth - helpWidth - 3);
 
@@ -610,7 +611,7 @@ export class ZellijModalFrame {
 				return truncateMiddle(text, maxWidth);
 			case "end":
 			default:
-				return truncateToWidth(text, maxWidth, "…");
+				return truncateToWidth(text, maxWidth, Ellipsis.Unicode);
 		}
 	}
 
@@ -695,7 +696,7 @@ export class ZellijModal implements ZellijModalComponent {
 			pushVerticalPadding(lines, this.config.padding, paddedWidth);
 		} catch (error) {
 			const message = error instanceof Error ? error.message : String(error);
-			const safe = truncateToWidth(` Render error: ${message} `, paddedWidth, "…", true);
+			const safe = truncateToWidth(` Render error: ${message} `, paddedWidth, Ellipsis.Unicode, true);
 			lines.push(safe);
 		}
 
@@ -863,7 +864,7 @@ export class ZellijSettingsModal implements ZellijModalContentRenderer {
 		const safeWidth = Math.max(1, width);
 		try {
 			if (!this.showTabs) {
-				return this.container.render(safeWidth);
+				return [...this.container.render(safeWidth)];
 			}
 
 			const lines: string[] = [];
@@ -892,7 +893,7 @@ export class ZellijSettingsModal implements ZellijModalContentRenderer {
 			return lines;
 		} catch (error) {
 			const message = error instanceof Error ? error.message : String(error);
-			return [this.theme.fg("error", truncateToWidth(`Settings render error: ${message}`, safeWidth, "…"))];
+			return [this.theme.fg("error", truncateToWidth(`Settings render error: ${message}`, safeWidth, Ellipsis.Unicode))];
 		}
 	}
 
@@ -905,7 +906,7 @@ export class ZellijSettingsModal implements ZellijModalContentRenderer {
 				this.options.onChange(id, value);
 			},
 			onCancel,
-			{ enableSearch: this.options.enableSearch ?? true },
+			{ typeToSearch: this.options.enableSearch ?? true },
 		);
 	}
 
@@ -933,7 +934,7 @@ export class ZellijSettingsModal implements ZellijModalContentRenderer {
 			}
 		}
 
-		return truncateToWidth(parts.join(""), width, "…");
+		return truncateToWidth(parts.join(""), width, Ellipsis.Unicode);
 	}
 
 	private switchTab(direction: number): void {

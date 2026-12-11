@@ -1,4 +1,4 @@
-import type { ExtensionAPI, ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI, ExtensionCommandContext } from "@oh-my-pi/pi-coding-agent";
 import { getRtkArgumentCompletions } from "./command-completions.js";
 import { createLazyModuleLoader } from "./lazy-module-loader.js";
 import type { RtkIntegrationConfig, RuntimeStatus } from "./types.js";
